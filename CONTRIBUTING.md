@@ -4,8 +4,8 @@ Thank you for helping improve Setup CommerceKit CLI.
 
 ## Prerequisites
 
-- Node.js `24.21.0`, as pinned in `.node-version`
-- Corepack
+- Node.js `26.13.1`, as pinned in `.node-version`
+- Corepack `0.36.0` (installed explicitly; Node 26 does not bundle it)
 - Git
 
 The repository pins pnpm in `package.json`; do not install or publish this
@@ -23,9 +23,14 @@ dependency is needed. The
 released-versus-main reporting status and historical candidate evidence.
 
 ```bash
+npm install --global corepack@0.36.0
 corepack enable
 pnpm install --frozen-lockfile
 ```
+
+The development/build host is Node 26; GitHub still executes `action.yml` with
+`runs.using: node24`. Keep runtime APIs compatible with Node 24. The six native
+Action jobs and the focused bundled integration retain execution coverage.
 
 ## Development workflow
 
