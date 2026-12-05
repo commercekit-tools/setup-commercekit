@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { parseNotificationEventJson } from '@commercekit-tools/notification-contract';
 import { assertSuccessfulSetupEvent } from './assert-reporting.mjs';
 
-const VERSION = '0.1.0-preview.2';
+const VERSION = '0.1.0-preview.3';
 const root = new URL('..', import.meta.url);
 
 function runAction(environment, expectedExitCode = 0) {

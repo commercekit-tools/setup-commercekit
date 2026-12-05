@@ -24,6 +24,7 @@ function run(executable, args) {
 }
 
 const version = requireEnvironment('CK_VERSION');
+const expectedVersion = requireEnvironment('CK_EXPECTED_VERSION');
 const executablePath = requireEnvironment('CK_PATH');
 const target = requireEnvironment('CK_TARGET');
 const buildId = requireEnvironment('CK_BUILD_ID');
@@ -34,8 +35,7 @@ const firstCacheHit = requireEnvironment('CK_FIRST_CACHE_HIT');
 
 if (!existsSync(executablePath))
   throw new Error('Action output path is missing.');
-if (version !== '0.1.0-preview.2')
-  throw new Error('Unexpected version output.');
+if (version !== expectedVersion) throw new Error('Unexpected version output.');
 if (target !== expectedTarget) throw new Error('Unexpected target output.');
 if (!/^[0-9a-f]{40}$/u.test(buildId))
   throw new Error('Invalid build ID output.');

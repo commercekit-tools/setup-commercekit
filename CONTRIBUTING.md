@@ -53,7 +53,7 @@ pnpm audit --prod --audit-level=high
 pnpm quality
 ```
 
-The public release integration downloads CommerceKit CLI `0.1.0-preview.2` into
+The public release integration downloads CommerceKit CLI `0.1.0-preview.3` into
 isolated temporary runner and tool-cache directories:
 
 ```bash

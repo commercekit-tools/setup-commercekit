@@ -49,7 +49,7 @@ jobs:
         id: setup-commercekit
         uses: commercekit-tools/setup-commercekit@v1
         with:
-          version: '0.1.0-preview.2'
+          version: '0.1.0-preview.3'
 
       - name: Check CommerceKit files
         run: |
@@ -70,7 +70,7 @@ These versions serve different purposes:
 ```yaml
 - uses: commercekit-tools/setup-commercekit@v1 # Action interface
   with:
-    version: '0.1.0-preview.2' # CLI installed by the Action
+    version: '0.1.0-preview.3' # CLI installed by the Action
 ```
 
 The `version` input is optional. It accepts `latest` or an exact semantic
@@ -95,7 +95,7 @@ treats a preview or release candidate as stable.
 
 CommerceKit currently publishes Preview releases only. Until the first stable
 CLI release is available, workflows must supply an exact Preview version such as
-`0.1.0-preview.2`; omitting `version` or using `latest` fails with a clear
+`0.1.0-preview.3`; omitting `version` or using `latest` fails with a clear
 error.
 
 For an exact valid version that has no matching public release, the Action
@@ -111,7 +111,7 @@ fails. It never falls back to another release, Homebrew, or WinGet.
 
 | Output               | Meaning                                                                     | Example                                        |
 | -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------- |
-| `version`            | Exact installed CLI version.                                                | `0.1.0-preview.2`                              |
+| `version`            | Exact installed CLI version.                                                | `0.1.0-preview.3`                              |
 | `path`               | Absolute path to the verified executable.                                   | Runner tool-cache path ending in `commercekit` |
 | `target`             | Normalized release target selected for the runner.                          | `linux-x64`                                    |
 | `build-id`           | Verified identity from `release-manifest.json`.                             | 40-character source identity                   |
@@ -161,7 +161,7 @@ placeholders below after reviewing their registry-backed validation:
 - uses: commercekit-tools/setup-commercekit@REPLACE_WITH_REVIEWED_SETUP_COMMIT
   id: setup
   with:
-    version: '0.1.0-preview.2'
+    version: '0.1.0-preview.3'
 - uses: commercekit-tools/notify@REPLACE_WITH_COMPATIBLE_NOTIFY_COMMIT
   if: ${{ always() && steps.setup.outputs.notification-event != '' }}
   with:
