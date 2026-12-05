@@ -27,6 +27,29 @@ function event(cacheHit = false) {
   };
 }
 
+function verifyAction(environment = {}) {
+  return spawnSync(process.execPath, ['scripts/verify-action.mjs'], {
+    cwd: resolve(import.meta.dirname, '..'),
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ''}`,
+      CK_VERSION: expected.version,
+      CK_EXPECTED_VERSION: expected.version,
+      CK_PATH: process.execPath,
+      CK_TARGET: expected.target,
+      CK_EXPECTED_TARGET: expected.target,
+      CK_BUILD_ID: expected.buildId,
+      CK_CACHE_HIT: 'true',
+      CK_EXPECTED_CACHE_HIT: 'true',
+      CK_FIRST_CACHE_HIT: 'false',
+      CK_FIRST_NOTIFICATION_EVENT: JSON.stringify(event()),
+      CK_NOTIFICATION_EVENT: JSON.stringify(event(true)),
+      ...environment,
+    },
+  });
+}
+
 test('native and isolated bundle checks accept both fresh and cached setup reports', () => {
   for (const cacheHit of [false, true])
     assert.doesNotThrow(() =>
@@ -107,25 +130,7 @@ test('the hosted verifier rejects either missing or malformed output with a safe
     ['CK_NOTIFICATION_EVENT', ''],
     ['CK_NOTIFICATION_EVENT', 'synthetic-private-value-not-json'],
   ]) {
-    const result = spawnSync(process.execPath, ['scripts/verify-action.mjs'], {
-      cwd: resolve(import.meta.dirname, '..'),
-      encoding: 'utf8',
-      env: {
-        ...process.env,
-        PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ''}`,
-        CK_VERSION: expected.version,
-        CK_PATH: process.execPath,
-        CK_TARGET: expected.target,
-        CK_EXPECTED_TARGET: expected.target,
-        CK_BUILD_ID: expected.buildId,
-        CK_CACHE_HIT: 'true',
-        CK_EXPECTED_CACHE_HIT: 'true',
-        CK_FIRST_CACHE_HIT: 'false',
-        CK_FIRST_NOTIFICATION_EVENT: JSON.stringify(event()),
-        CK_NOTIFICATION_EVENT: JSON.stringify(event(true)),
-        [name]: raw,
-      },
-    });
+    const result = verifyAction({ [name]: raw });
     assert.equal(result.status, 1);
     assert.match(
       result.stderr,
@@ -133,4 +138,14 @@ test('the hosted verifier rejects either missing or malformed output with a safe
     );
     assert(!result.stderr.includes('synthetic-private-value-not-json'));
   }
+});
+
+test('the hosted verifier requires and enforces the workflow-selected exact CLI version', () => {
+  const missing = verifyAction({ CK_EXPECTED_VERSION: '' });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /Missing CK_EXPECTED_VERSION/);
+
+  const mismatch = verifyAction({ CK_VERSION: '0.1.0-preview.3' });
+  assert.equal(mismatch.status, 1);
+  assert.match(mismatch.stderr, /Unexpected version output/);
 });

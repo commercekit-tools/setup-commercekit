@@ -21,7 +21,7 @@
 - [ ] PATH and outputs are covered
 - [ ] No telemetry or project-source scanning
 - [ ] No SAP credentials or private repository dependency
-- [ ] Public `0.1.0-preview.2` integration exercised where applicable
+- [ ] Public `0.1.0-preview.3` integration exercised where applicable
 - [ ] Native runner coverage is reported accurately
 - [ ] `dist` is committed and reproducible
 - [ ] Workflow Actions are pinned to immutable commit SHAs

@@ -56,6 +56,8 @@ jobs:
 
   integration:
     name: Install CLI (${{ matrix.target }})
+    env:
+      CK_EXPECTED_VERSION: '0.1.0-preview.3'
     strategy:
       fail-fast: false
       matrix:
@@ -82,13 +84,13 @@ jobs:
         id: setup
         uses: ./
         with:
-          version: '0.1.0-preview.2'
+          version: ${{ env.CK_EXPECTED_VERSION }}
 
       - name: Reuse verified CommerceKit CLI
         id: setup-again
         uses: ./
         with:
-          version: '0.1.0-preview.2'
+          version: ${{ env.CK_EXPECTED_VERSION }}
 
       - name: Verify outputs and CLI
         env:
